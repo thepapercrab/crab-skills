@@ -1,0 +1,8 @@
+{
+  "name": "no-man",
+  "version": "1.0.0",
+  "description": "Stops Claude from being a yes-man: a verdict first, the 3 ways your plan breaks (worst first), the cheapest fix, and it holds its answer when you push back with no new facts.",
+  "author": { "name": "Paper Crab", "url": "https://github.com/thepapercrab" },
+  "homepage": "https://github.com/thepapercrab/crab-skills",
+  "license": "MIT"
+}
