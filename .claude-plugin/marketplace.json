@@ -1,12 +1,20 @@
 {
   "name": "crab-skills",
   "description": "Free Claude Code skills, made by a crab. One new skill per drop.",
-  "owner": { "name": "Paper Crab", "url": "https://github.com/thepapercrab" },
+  "owner": {
+    "name": "Paper Crab",
+    "url": "https://github.com/thepapercrab"
+  },
   "plugins": [
     {
       "name": "no-man",
       "source": "./plugins/no-man",
       "description": "Stops Claude from being a yes-man: a verdict first, the 3 ways your plan breaks (worst first), the cheapest fix, and it holds its answer when you push back with no new facts."
+    },
+    {
+      "name": "snitch",
+      "source": "./plugins/snitch",
+      "description": "Reads your lecture transcripts and snitches on your professor: every hint they dropped about what matters, with the lecture and the minute, the topics that keep coming back ranked, and a short rewatch list."
     }
   ]
 }

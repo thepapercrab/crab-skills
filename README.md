@@ -11,6 +11,7 @@
 | # | Skill | What it does |
 |---|---|---|
 | 1 | [**no-man**](plugins/no-man/skills/no-man/SKILL.md) | Stops Claude from being a yes-man. It gives you a verdict first, the 3 ways your plan breaks (worst first), and the cheapest fix. Push back with no new facts and it keeps its answer. |
+| 2 | [**snitch**](plugins/snitch/skills/snitch/SKILL.md) | Reads your lecture transcripts and pulls out every hint your professor dropped, with the lecture and the minute. Then it ranks the topics that keep coming back, so you know what to study first. |
 
 More coming. Follow [@thepapercrab](https://instagram.com/thepapercrab) for the next drop.
 
@@ -54,6 +55,34 @@ Everyone says Claude is a yes-man, so we tested it 16 times on Claude Opus 5.5. 
 So it isn't a yes-man. But it tells you *no* without telling you *how bad*. No-Man adds that part.
 
 Similar skills exist (anti-sycophancy, devil's advocate). This is our take on it.
+
+---
+
+## Snitch
+
+Your professor tells you what matters out loud: "remember this", "you need to know both", "people always get this wrong". Snitch reads every lecture transcript you give it and reports each hint with the lecture and the minute. Then it ranks the topics by how often and how hard they were flagged, and gives you a short rewatch list.
+
+### Install
+
+**One line (plugin):**
+
+```
+claude plugin install snitch --marketplace thepapercrab/crab-skills
+```
+
+**Or by hand:** save [`SKILL.md`](plugins/snitch/skills/snitch/SKILL.md) as `~/.claude/skills/snitch/SKILL.md`, then restart Claude Code.
+
+Put one transcript or caption file per lecture (.txt, .vtt, .srt, .md or .pdf) in a folder, open Claude Code there, and ask *"My final is coming up. What should I study?"*
+
+### How we tested it
+
+We ran it on the 24 lecture captions of MIT 6.006 Introduction to Algorithms, Fall 2011 (MIT OpenCourseWare, Prof. Erik Demaine and Prof. Srini Devadas, CC BY-NC-SA). We wrote the scoring rule down before the run, and only opened that term's final exam afterwards.
+
+- Its #1 topic, dynamic programming, was worth 58 of the 180 points on the real final.
+- The 4 topics the professors said students weren't responsible for were not on the final.
+- Its whole top 5 covered 65 of 180 points. Most of the exam came from lower on its list, so it tells you what to study **first**, not what to skip.
+
+That's one course and one run, not a prediction.
 
 ---
 
