@@ -1,0 +1,8 @@
+{
+  "name": "no-spoilers",
+  "version": "1.0.0",
+  "description": "Stops your script from spoiling itself: finds the line where you give away the payoff, maps the question your audience is waiting on at every line, and rewrites it so they stay to the end, with every fact kept the same.",
+  "author": { "name": "Paper Crab", "url": "https://github.com/thepapercrab" },
+  "homepage": "https://github.com/thepapercrab/crab-skills",
+  "license": "MIT"
+}

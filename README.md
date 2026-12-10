@@ -12,6 +12,7 @@
 |---|---|---|
 | 1 | [**no-man**](plugins/no-man/skills/no-man/SKILL.md) | Stops Claude from being a yes-man. It gives you a verdict first, the 3 ways your plan breaks (worst first), and the cheapest fix. Push back with no new facts and it keeps its answer. |
 | 2 | [**snitch**](plugins/snitch/skills/snitch/SKILL.md) | Reads your lecture transcripts and pulls out every hint your professor dropped, with the lecture and the minute. Then it ranks the topics that keep coming back, so you know what to study first. |
+| 3 | [**no-spoilers**](plugins/no-spoilers/skills/no-spoilers/SKILL.md) | Finds the line where your script gives away its own payoff, shows the question your audience is waiting on after every line, and rewrites it so they stay to the end. Same facts, nothing made up. |
 
 More coming. Follow [@thepapercrab](https://instagram.com/thepapercrab) for the next drop.
 
@@ -83,6 +84,30 @@ We ran it on the 24 lecture captions of MIT 6.006 Introduction to Algorithms, Fa
 - Its whole top 5 covered 65 of 180 points. Most of the exam came from lower on its list, so it tells you what to study **first**, not what to skip.
 
 That's one course and one run, not a prediction.
+
+---
+
+## No Spoilers
+
+Most flat scripts give away the answer in the first few seconds, then spend the rest explaining it. No Spoilers reads your script line by line and writes down the question your audience is still waiting on after each one. It flags where you spoil the payoff, where nothing is open, and where lines are just "and then, and then". Then it rewrites the script so a question stays open until the end.
+
+It keeps every fact, number and caveat, and never adds new ones. If the story needs something that isn't there, it asks you.
+
+### Install
+
+**One line (plugin):**
+
+```
+claude plugin install no-spoilers --marketplace thepapercrab/crab-skills
+```
+
+**Or by hand:** save [`SKILL.md`](plugins/no-spoilers/skills/no-spoilers/SKILL.md) as `~/.claude/skills/no-spoilers/SKILL.md`, then restart Claude Code.
+
+Paste a script, voiceover, hook or post and ask *"this feels flat, can you fix it?"*
+
+### How we tested it
+
+We gave it the voiceover of one of our own reels that flopped (about 1,600 views). In both runs it took the best line, "mine got an F", from 10 seconds in and moved it to the first line, kept every fact, and added none. It can't promise views, so we're reposting the rewritten version to find out.
 
 ---
 
