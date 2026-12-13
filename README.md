@@ -13,6 +13,7 @@
 | 1 | [**no-man**](plugins/no-man/skills/no-man/SKILL.md) | Stops Claude from being a yes-man. It gives you a verdict first, the 3 ways your plan breaks (worst first), and the cheapest fix. Push back with no new facts and it keeps its answer. |
 | 2 | [**snitch**](plugins/snitch/skills/snitch/SKILL.md) | Reads your lecture transcripts and pulls out every hint your professor dropped, with the lecture and the minute. Then it ranks the topics that keep coming back, so you know what to study first. |
 | 3 | [**no-spoilers**](plugins/no-spoilers/skills/no-spoilers/SKILL.md) | Finds the line where your script gives away its own payoff, shows the question your audience is waiting on after every line, and rewrites it so they stay to the end. Same facts, nothing made up. |
+| 4 | [**claude-wrapped**](plugins/claude-wrapped/skills/claude-wrapped/SKILL.md) | Your year in Claude Code, Wrapped style. Reads the history already on your machine (nothing uploaded) and makes shareable cards: your prompts, your hour, your biggest day, what Claude built, and your Claude personality. |
 
 More coming. Follow [@thepapercrab](https://instagram.com/thepapercrab) for the next drop.
 
@@ -108,6 +109,26 @@ Paste a script, voiceover, hook or post and ask *"this feels flat, can you fix i
 ### How we tested it
 
 We gave it the voiceover of one of our own reels that flopped (about 1,600 views). In both runs it took the best line, "mine got an F", from 10 seconds in and moved it to the first line, kept every fact, and added none. It can't promise views, so we're reposting the rewritten version to find out.
+
+---
+
+## Claude Wrapped
+
+Spotify has Wrapped. Claude Code didn't, so we made one. Ask *"show me my Claude Wrapped"* and it reads the session history Claude Code already keeps on your machine, then opens 10 cards: your prompts and sessions, your hour, your biggest day, how many actions Claude took, the files it touched, the words you say most ("please", "why", "fix"...), and your Claude personality.
+
+It's read-only and local. A small Node script with no dependencies reads `~/.claude/projects` and writes `claude-wrapped-<year>.html` and `.json` to your home folder. Nothing is uploaded. Use `--hide-projects` before you share the cards.
+
+### Install
+
+```
+claude plugin install claude-wrapped --marketplace thepapercrab/crab-skills
+```
+
+**Or by hand:** copy the whole [`claude-wrapped`](plugins/claude-wrapped/skills/claude-wrapped) folder (SKILL.md + wrapped.mjs) to `~/.claude/skills/claude-wrapped/`, then restart Claude Code. Needs Node 18+.
+
+### The catch
+
+It can only count what's still on your machine. By default Claude Code deletes sessions older than 30 days (the `cleanupPeriodDays` setting; desktop-app sessions are kept longer), so in the terminal "your year" is often your last month. Set `"cleanupPeriodDays": 3650` in `~/.claude/settings.json` to keep next year's. The first card shows the exact dates. Other computers and claude.ai chats aren't included.
 
 ---
 

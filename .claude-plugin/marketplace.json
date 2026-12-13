@@ -20,6 +20,11 @@
       "name": "no-spoilers",
       "source": "./plugins/no-spoilers",
       "description": "Stops your script from spoiling itself: finds the line where you give away the payoff, maps the question your audience is waiting on at every line, and rewrites it so they stay to the end, with every fact kept the same."
+    },
+    {
+      "name": "claude-wrapped",
+      "source": "./plugins/claude-wrapped",
+      "description": "Your year in Claude Code, Wrapped style: reads the history Claude Code already keeps on your machine (read-only, nothing uploaded) and makes shareable cards: your prompts, your hour, your biggest day, what Claude built, how you talk to it, and your Claude personality."
     }
   ]
 }

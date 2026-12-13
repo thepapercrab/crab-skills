@@ -1,0 +1,8 @@
+{
+  "name": "claude-wrapped",
+  "version": "1.0.0",
+  "description": "Your year in Claude Code, Wrapped style: reads the history Claude Code already keeps on your machine (read-only, nothing uploaded) and makes shareable cards: your prompts, your hour, your biggest day, what Claude built, how you talk to it, and your Claude personality.",
+  "author": { "name": "Paper Crab", "url": "https://github.com/thepapercrab" },
+  "homepage": "https://github.com/thepapercrab/crab-skills",
+  "license": "MIT"
+}
