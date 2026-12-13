@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import readline from "node:readline";
+import { fileURLToPath } from "node:url";
 
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
@@ -197,6 +198,7 @@ for (const p of prompts) {
   if (ws.length <= 3) shortest++;
   for (const w of ws) if (!STOP.has(w) && w.length < 20) words.set(w, (words.get(w) || 0) + 1);
 }
+for (const [w, c] of [...words.entries()]) if (w.endsWith("s") && words.has(w.slice(0, -1))) { words.set(w.slice(0, -1), words.get(w.slice(0, -1)) + c); words.delete(w); } // "video" + "videos"
 const topWords = [...words.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
 
 const projects = new Map();
@@ -244,45 +246,9 @@ const stats = {
   projectsHidden: HIDE_PROJECTS, archetype: { name: archetype.name, why: archetype.why },
 };
 
-// ---- cards ----
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const bars = (rows) => { const m = Math.max(...rows.map((r) => r[1])); return rows.map(([k, v]) => `<div class="bar"><span>${esc(k)}</span><i style="width:${Math.max(6, (100 * v) / m)}%"></i><b>${fmt(v)}</b></div>`).join(""); };
-const hours = byHour.map((v) => `<i style="height:${Math.max(3, (100 * v) / Math.max(...byHour))}%"></i>`).join("");
-
-const cards = [
-  ["c1", `<small>Claude Wrapped</small><h1>Your ${esc(stats.label)}<br>in Claude Code</h1><p>${dateLabel(stats.range.from)} to ${dateLabel(stats.range.to)}</p><p class="fine">Only what Claude Code still keeps on this machine.</p>`],
-  ["c2", `<small>You showed up</small><h1 class="num">${fmt(n)}</h1><h2>prompts</h2><p>across ${fmt(stats.sessions)} sessions on ${stats.activeDays} different days.<br>Longest streak: ${best} days in a row.</p>`],
-  ["c3", `<small>Your hour</small><h1 class="num">${hourLabel(peakHour)}</h1><div class="hours">${hours}</div><p>${night.length ? `${fmt(night.length)} prompts after midnight.${latest ? ` Latest: ${clock(latest.t)}.` : ""}` : "You never coded after midnight. Respect."}<br>Favourite day: ${topWeekday}.</p>`],
-  ["c4", `<small>Your biggest day</small><h1 class="num">${dateLabel(busiest[0])}</h1><h2>${busiest[1]} prompts</h2><p>Longest session: about ${stats.longestSession.hours} hours.<br>About ${fmt(stats.activeHours)} hours with Claude in total.</p>`],
-  ["c5", `<small>Claude got to work</small><h1 class="num">${big(toolCalls)}</h1><h2>actions</h2>${bars(topTools)}`],
-  ["c6", `<small>What it built</small><h1 class="num">${fmt(files.size)}</h1><h2>files touched</h2><p>About ${big(linesWritten)} lines written.<br>${agents ? `${fmt(agents)} helper agents sent off on errands.` : ""}</p>`],
-  ["c7", `<small>Your top projects</small>${bars(topProjects)}`],
-  ["c8", `<small>The way you talk</small><div class="said"><div><b>${fmt(said.please)}</b>"please"</div><div><b>${fmt(said.thanks)}</b>"thanks"</div><div><b>${fmt(said.why)}</b>"why"</div><div><b>${fmt(said.no)}</b>"no"</div><div><b>${fmt(said.fix)}</b>"fix"</div><div><b>${fmt(interrupts)}</b>interruptions</div></div><p>Your top words: ${topWords.map(([w]) => esc(w)).join(", ")}</p>`],
-  ["c9", `<small>Claude wrote back</small><h1 class="num">${big(outTok)}</h1><h2>tokens</h2><p>That's about ${novels >= 1 ? `${novels.toFixed(1)} novels` : `${Math.round(novels * 300)} pages`} of text.${topModel ? `<br>${modelShare}% of it from ${esc(prettyModel(topModel[0]))}.` : ""}</p>`],
-  ["c10", `<small>Your Claude personality</small><h1>${esc(archetype.name)}</h1><p>${esc(archetype.why)}.</p><div class="sum"><span>${fmt(n)} prompts</span><span>${big(toolCalls)} actions</span><span>${fmt(files.size)} files</span><span>${hourLabel(peakHour)}</span></div><p class="fine">made with Claude Wrapped · github.com/thepapercrab/crab-skills</p>`],
-];
-
-const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Claude Wrapped ${esc(stats.label)}</title><style>
-*{box-sizing:border-box;margin:0}body{background:#1f1a17;font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;color:#2b2420;display:flex;justify-content:center;align-items:center;min-height:100vh;overflow:hidden}
-.deck{position:relative;width:min(100vw,calc(100vh*9/16));aspect-ratio:9/16;max-height:100vh}
-.card{position:absolute;inset:0;padding:9% 8%;display:flex;flex-direction:column;justify-content:center;gap:2.2vh;opacity:0;transform:scale(.96);transition:.35s;border-radius:2vh;overflow:hidden}
-.card.on{opacity:1;transform:none}
-.c1,.c10{background:#d97757;color:#fbf3e6}.c2,.c6{background:#f3e6cf}.c3,.c9{background:#2f3e46;color:#f3e6cf}.c4,.c8{background:#e9b949}.c5,.c7{background:#8fa98c}
-small{font-size:2.1vh;letter-spacing:.2em;text-transform:uppercase;opacity:.75;font-weight:700}
-h1{font-size:6.2vh;line-height:1.02;font-weight:900}h1.num{font-size:9vh}h2{font-size:3.4vh;font-weight:800;margin-top:-1.5vh}
-p{font-size:2.5vh;line-height:1.4}.fine{font-size:1.6vh;opacity:.7;margin-top:auto}
-.bar{display:grid;grid-template-columns:38% 1fr auto;align-items:center;gap:1.2vh;font-size:2.1vh;font-weight:700}.bar i{height:2.6vh;background:#2b2420;border-radius:1vh}.bar b{min-width:5ch;text-align:right}
-.hours{display:flex;align-items:flex-end;gap:.3vh;height:14vh}.hours i{flex:1;background:#e9b949;border-radius:.4vh .4vh 0 0}
-.said{display:grid;grid-template-columns:1fr 1fr;gap:2vh}.said div{background:#fbf3e6;border-radius:1.4vh;padding:1.6vh;font-size:2vh;font-weight:700}.said b{display:block;font-size:4.6vh}
-.sum{display:grid;grid-template-columns:1fr 1fr;gap:1.2vh}.sum span{background:#fbf3e6;color:#2b2420;border-radius:1.2vh;padding:1.4vh;font-weight:800;font-size:2.2vh}
-.dots{position:absolute;top:2.2%;left:6%;right:6%;display:flex;gap:.6vh;z-index:2}.dots i{flex:1;height:.5vh;background:#fff5;border-radius:1vh}.dots i.on{background:#fff}
-</style></head><body><div class="deck"><div class="dots">${cards.map(() => "<i></i>").join("")}</div>
-${cards.map(([c, body], i) => `<section class="card ${c}${i ? "" : " on"}">${body}</section>`).join("\n")}</div>
-<script>let i=0;const s=[...document.querySelectorAll('.card')],d=[...document.querySelectorAll('.dots i')];
-function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((e,k)=>e.classList.toggle('on',k===i));d.forEach((e,k)=>e.classList.toggle('on',k<=i))}
-go(0);document.addEventListener('click',e=>go(e.clientX<innerWidth/3?i-1:i+1));document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
-if(location.hash.startsWith('#'))go(+location.hash.slice(1)-1||0);</script></body></html>`;
+// ---- cards: the template draws them from the numbers, offline ----
+const TEMPLATE = path.join(path.dirname(fileURLToPath(import.meta.url)), "template.html");
+const html = fs.readFileSync(TEMPLATE, "utf8").replace("/*__DATA__*/", () => JSON.stringify(stats).replace(/</g, "\\u003c"));
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 const base = path.join(OUT_DIR, `claude-wrapped-${ALL ? "all" : YEAR}`);

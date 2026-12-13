@@ -25,7 +25,7 @@ It prints the numbers as JSON and saves `claude-wrapped-<year>.html` (the cards)
 
 ## 2. Open the cards
 
-Open the HTML file for them (in a browser, or tell them the exact path). Click or press the right arrow to go to the next card, left to go back.
+Open the HTML file for them (in a browser, or tell them the exact path). The cards play like a story and advance by themselves: tap the right side or press → for the next card, the left side or ← to go back, and hold or press space to pause. The last card has a Save image button that downloads a 1080×1920 summary for sharing. The page works offline and loads nothing from the web; it needs `template.html` next to `wrapped.mjs`.
 
 ## 3. Your verdict
 

@@ -114,7 +114,7 @@ We gave it the voiceover of one of our own reels that flopped (about 1,600 views
 
 ## Claude Wrapped
 
-Spotify has Wrapped. Claude Code didn't, so we made one. Ask *"show me my Claude Wrapped"* and it reads the session history Claude Code already keeps on your machine, then opens 10 cards: your prompts and sessions, your hour, your biggest day, how many actions Claude took, the files it touched, the words you say most ("please", "why", "fix"...), and your Claude personality.
+Spotify has Wrapped. Claude Code didn't, so we made one. Ask *"show me my Claude Wrapped"* and it reads the session history Claude Code already keeps on your machine, then plays 11 animated story cards: your prompts and sessions, your hour, your biggest day, how many actions Claude took, the files it touched, the words you say most ("please", "why", "fix"...), and your Claude personality, ending on a summary card you can save as an image.
 
 It's read-only and local. A small Node script with no dependencies reads `~/.claude/projects` and writes `claude-wrapped-<year>.html` and `.json` to your home folder. Nothing is uploaded. Use `--hide-projects` before you share the cards.
 
