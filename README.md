@@ -14,6 +14,7 @@
 | 2 | [**snitch**](plugins/snitch/skills/snitch/SKILL.md) | Reads your lecture transcripts and pulls out every hint your professor dropped, with the lecture and the minute. Then it ranks the topics that keep coming back, so you know what to study first. |
 | 3 | [**no-spoilers**](plugins/no-spoilers/skills/no-spoilers/SKILL.md) | Finds the line where your script gives away its own payoff, shows the question your audience is waiting on after every line, and rewrites it so they stay to the end. Same facts, nothing made up. |
 | 4 | [**claude-wrapped**](plugins/claude-wrapped/skills/claude-wrapped/SKILL.md) | Your year in Claude Code, Wrapped style. Reads the history already on your machine (nothing uploaded) and makes shareable cards: your prompts, your hour, your biggest day, what Claude built, and your Claude personality. |
+| 5 | [**prof-clone**](plugins/prof-clone/skills/prof-clone/SKILL.md) | Clones your professor from what they gave you: how they grade and every comment they repeat, word for word. It checks itself blind against grades you already got, then marks your draft like them with the 3 fixes worth the most points. |
 
 More coming. Follow [@thepapercrab](https://instagram.com/thepapercrab) for the next drop.
 
@@ -129,6 +130,38 @@ claude plugin install claude-wrapped --marketplace thepapercrab/crab-skills
 ### The catch
 
 It can only count what's still on your machine. By default Claude Code deletes sessions older than 30 days (the `cleanupPeriodDays` setting; desktop-app sessions are kept longer), so in the terminal "your year" is often your last month. Set `"cleanupPeriodDays": 3650` in `~/.claude/settings.json` to keep next year's. The first card shows the exact dates. Other computers and claude.ai chats aren't included.
+
+---
+
+## Prof Clone
+
+Your professor writes the same comments on paper after paper. Prof Clone learns them. Put everything they gave you in one folder (slides, lecture notes, rubric, assignments, your graded papers with their comments), open Claude Code there and say *"clone my professor"*.
+
+It writes `PROF.md`: how they grade, every comment they repeat (word for word, how often, and where it came from), where points go, and how they word their questions. Every line is tagged as their words or a pattern, with a source.
+
+Then, before it grades anything new, it grades your already-graded papers **blind** (a fresh grader that never saw the grades) and shows its grade next to the real one. When it's off, it writes down why and corrects itself. After that:
+
+- **Grade**: *"grade my draft like them"* gives a grade on their scale, their comments tied to your text, and the 3 changes worth the most points.
+- **Quiz**: questions in their format, marked their way.
+- **Teach**: a topic explained in their terms, with their examples.
+
+### Install
+
+```
+claude plugin install prof-clone --marketplace thepapercrab/crab-skills
+```
+
+**Or by hand:** save [`SKILL.md`](plugins/prof-clone/skills/prof-clone/SKILL.md) as `~/.claude/skills/prof-clone/SKILL.md`, then restart Claude Code.
+
+### How we tested it
+
+We used College Board's published AP English Language 2025 samples: real essays with their real scores (out of 6) and the graders' comments. The clone learned from the Set 1 packs (9 graded essays), then graded the 9 Set 2 essays without seeing their scores.
+
+- It found the graders' most repeated line word for word: "does not demonstrate sophistication of thought…" is in the comments on 5 of the 9 Set 1 essays.
+- Its blind self-check got 5 of the 9 Set 1 grades exactly, saw it was too harsh, and corrected for that.
+- On the 9 new essays it got the exact score on 3 and 4 of 9 across two runs. Plain Claude got 2. Always guessing "4" also gets 3. **So it does not predict grades.** Use it to find your mistakes the way your grader would, not to know your grade.
+
+The catch: AP graders aren't your professor, and 9 essays is a small test. It's only as good as the graded work you give it, and it won't write the assignment for you.
 
 ---
 

@@ -25,6 +25,11 @@
       "name": "claude-wrapped",
       "source": "./plugins/claude-wrapped",
       "description": "Your year in Claude Code, Wrapped style: reads the history Claude Code already keeps on your machine (read-only, nothing uploaded) and makes shareable cards: your prompts, your hour, your biggest day, what Claude built, how you talk to it, and your Claude personality."
+    },
+    {
+      "name": "prof-clone",
+      "source": "./plugins/prof-clone",
+      "description": "Turns everything your professor gave you (lectures, slides, rubrics, assignments, the comments on your graded work) into a clone that grades, quizzes and teaches like them. Every comment it makes is backed by the professor's own words, and it checks itself against grades you already got before it grades anything new."
     }
   ]
 }

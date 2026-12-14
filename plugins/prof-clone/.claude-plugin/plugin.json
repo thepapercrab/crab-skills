@@ -1,0 +1,8 @@
+{
+  "name": "prof-clone",
+  "version": "1.0.0",
+  "description": "Turns everything your professor gave you (lectures, slides, rubrics, assignments, the comments on your graded work) into a clone that grades, quizzes and teaches like them. Every comment it makes is backed by the professor's own words, and it checks itself against grades you already got before it grades anything new.",
+  "author": { "name": "Paper Crab", "url": "https://github.com/thepapercrab" },
+  "homepage": "https://github.com/thepapercrab/crab-skills",
+  "license": "MIT"
+}
