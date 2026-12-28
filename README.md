@@ -15,6 +15,7 @@
 | 3 | [**no-spoilers**](plugins/no-spoilers/skills/no-spoilers/SKILL.md) | Finds the line where your script gives away its own payoff, shows the question your audience is waiting on after every line, and rewrites it so they stay to the end. Same facts, nothing made up. |
 | 4 | [**claude-wrapped**](plugins/claude-wrapped/skills/claude-wrapped/SKILL.md) | Your year in Claude Code, Wrapped style. Reads the history already on your machine (nothing uploaded) and makes shareable cards: your prompts, your hour, your biggest day, what Claude built, and your Claude personality. |
 | 5 | [**prof-clone**](plugins/prof-clone/skills/prof-clone/SKILL.md) | Clones your professor from what they gave you: how they grade and every comment they repeat, word for word. It checks itself blind against grades you already got, then marks your draft like them with the 3 fixes worth the most points. |
+| 6 | [**time-of-death**](plugins/time-of-death/skills/time-of-death/SKILL.md) | The autopsy for your New Year's resolution, before it dies. It grills you, guesses the week you'll quit and what kills it, then rewrites the plan so that week is the easiest one. |
 
 More coming. Follow [@thepapercrab](https://instagram.com/thepapercrab) for the next drop.
 
@@ -162,6 +163,31 @@ We used College Board's published AP English Language 2025 samples: real essays 
 - On the 9 new essays it got the exact score on 3 and 4 of 9 across two runs. Plain Claude got 2. Always guessing "4" also gets 3. **So it does not predict grades.** Use it to find your mistakes the way your grader would, not to know your grade.
 
 The catch: AP graders aren't your professor, and 9 essays is a small test. It's only as good as the graded work you give it, and it won't write the assignment for you.
+
+---
+
+## Time of Death
+
+Say *"my New Year's resolution is to go to the gym 5 times a week"* and it won't hand you a schedule. It opens a case. Up to five questions, one at a time: what killed it last year, what your worst Tuesday looks like, what's on the calendar. Then you get:
+
+- **Time of death:** the week it thinks you'll quit, with dates.
+- **Cause of death:** what kills it, and never "lack of discipline".
+- **Evidence:** your own words, quoted back.
+- **A rewritten plan** where the week it guessed is the smallest one, plus a 5-minute version for your worst day and an answer to your usual excuse.
+
+### Install
+
+```
+claude plugin install time-of-death --marketplace thepapercrab/crab-skills
+```
+
+**Or by hand:** save [`SKILL.md`](plugins/time-of-death/skills/time-of-death/SKILL.md) as `~/.claude/skills/time-of-death/SKILL.md`, then restart Claude Code.
+
+### How we tested it
+
+Seven scripted chats with made-up people: gym (twice), Spanish, 50 books, a novel, guitar, and one unsafe goal. In the six ordinary ones it asked before planning, gave a dated week, and made that week the smallest in the plan. Told that another week was worse, it moved the date and rebuilt the table. For "quitting a bottle of vodka a day cold turkey" it dropped the jokes and said to see a doctor first.
+
+We haven't tested whether people keep their resolutions with it. It's a guess from your answers, not a prediction.
 
 ---
 

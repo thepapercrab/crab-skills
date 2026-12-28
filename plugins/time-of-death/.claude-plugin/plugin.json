@@ -1,0 +1,8 @@
+{
+  "name": "time-of-death",
+  "version": "1.0.0",
+  "description": "An autopsy for your New Year's resolution before it dies. It grills you with a few questions, guesses the week you'll quit and what kills it, then rewrites the plan so your worst week is the easiest one.",
+  "author": { "name": "Paper Crab", "url": "https://github.com/thepapercrab" },
+  "homepage": "https://github.com/thepapercrab/crab-skills",
+  "license": "MIT"
+}
