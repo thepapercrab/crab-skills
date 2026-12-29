@@ -1,0 +1,8 @@
+{
+  "name": "last-call",
+  "version": "1.0.0",
+  "description": "Last call before your Claude limit drops or resets. It asks what you've been putting off, picks the big jobs worth doing now, and lines them up in order with the prompts already written.",
+  "author": { "name": "Paper Crab", "url": "https://github.com/thepapercrab" },
+  "homepage": "https://github.com/thepapercrab/crab-skills",
+  "license": "MIT"
+}

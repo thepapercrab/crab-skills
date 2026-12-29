@@ -35,6 +35,11 @@
       "name": "time-of-death",
       "source": "./plugins/time-of-death",
       "description": "An autopsy for your New Year's resolution before it dies. It grills you with a few questions, guesses the week you'll quit and what kills it, then rewrites the plan so your worst week is the easiest one."
+    },
+    {
+      "name": "last-call",
+      "source": "./plugins/last-call",
+      "description": "Last call before your Claude limit drops or resets. It asks what you've been putting off, picks the big jobs worth doing now, and lines them up in order with the prompts already written."
     }
   ]
 }

@@ -16,6 +16,7 @@
 | 4 | [**claude-wrapped**](plugins/claude-wrapped/skills/claude-wrapped/SKILL.md) | Your year in Claude Code, Wrapped style. Reads the history already on your machine (nothing uploaded) and makes shareable cards: your prompts, your hour, your biggest day, what Claude built, and your Claude personality. |
 | 5 | [**prof-clone**](plugins/prof-clone/skills/prof-clone/SKILL.md) | Clones your professor from what they gave you: how they grade and every comment they repeat, word for word. It checks itself blind against grades you already got, then marks your draft like them with the 3 fixes worth the most points. |
 | 6 | [**time-of-death**](plugins/time-of-death/skills/time-of-death/SKILL.md) | The autopsy for your New Year's resolution, before it dies. It grills you, guesses the week you'll quit and what kills it, then rewrites the plan so that week is the easiest one. |
+| 7 | [**last-call**](plugins/last-call/skills/last-call/SKILL.md) | Last call before your Claude limit drops or resets. Tell it everything you've been putting off. It picks the big jobs worth doing now and writes the prompts, or tells you nothing is worth rushing. |
 
 More coming. Follow [@thepapercrab](https://instagram.com/thepapercrab) for the next drop.
 
@@ -188,6 +189,32 @@ claude plugin install time-of-death --marketplace thepapercrab/crab-skills
 Seven scripted chats with made-up people: gym (twice), Spanish, 50 books, a novel, guitar, and one unsafe goal. In the six ordinary ones it asked before planning, gave a dated week, and made that week the smallest in the plan. Told that another week was worse, it moved the date and rebuilt the table. For "quitting a bottle of vodka a day cold turkey" it dropped the jokes and said to see a doctor first.
 
 We haven't tested whether people keep their resolutions with it. It's a guess from your answers, not a prediction.
+
+---
+
+## Last Call
+
+Claude's holiday double ends on Sunday 3 January 2027 at 4pm Pacific. Until then, usage on paid plans [counts half](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion). Say *"last call"* and it asks up to four questions, one at a time: what you've been putting off, your plan, what you already have, and how many hours you've got. Then it sorts your list:
+
+- **Pour now:** up to 3 jobs that are big for Claude, biggest first, each with a prompt ready to paste and one check for when it's done.
+- **Can wait:** small jobs that cost little on any day, even the important ones.
+- **Not yet:** jobs with something missing, or that shouldn't be rushed.
+
+If nothing on your list is big, it says so. After January 3 it does the same for your next weekly reset.
+
+### Install
+
+```
+claude plugin install last-call --marketplace thepapercrab/crab-skills
+```
+
+**Or by hand:** save [`SKILL.md`](plugins/last-call/skills/last-call/SKILL.md) as `~/.claude/skills/last-call/SKILL.md`, then restart Claude Code. It also works pasted into a normal Claude chat.
+
+### How we tested it
+
+Scripted chats with made-up people: a photographer, a coder, a teacher, someone on the Free plan, someone asking after the deadline, someone with nothing big to do, and someone who wanted 3,000 files deleted overnight. The first version got the weekday of the deadline wrong and sold small jobs as big ones, so we fixed both. The final version turned the photographer's five to-dos into one job: sorting 900 phone notes. We ran that prompt in a fresh session on 900 made-up notes, and every note came back exactly once.
+
+It can't see how much of your limit is left, so it never says a job will fit. Check Settings > Usage.
 
 ---
 
