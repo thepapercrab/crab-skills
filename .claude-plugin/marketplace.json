@@ -45,6 +45,11 @@
       "name": "storm-warning",
       "source": "./plugins/storm-warning",
       "description": "Drop in every syllabus. It stacks the deadlines, finds the week everything lands at once, and tells you what to start early."
+    },
+    {
+      "name": "token-diet",
+      "source": "./plugins/token-diet",
+      "description": "Tell it how you use Claude on a normal day. It finds the three heaviest habits and gives you a lighter swap for each."
     }
   ]
 }

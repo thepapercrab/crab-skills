@@ -18,6 +18,7 @@
 | 6 | [**time-of-death**](plugins/time-of-death/skills/time-of-death/SKILL.md) | The autopsy for your New Year's resolution, before it dies. It grills you, guesses the week you'll quit and what kills it, then rewrites the plan so that week is the easiest one. |
 | 7 | [**last-call**](plugins/last-call/skills/last-call/SKILL.md) | Last call before your Claude limit drops or resets. Tell it everything you've been putting off. It picks the big jobs worth doing now and writes the prompts, or tells you nothing is worth rushing. |
 | 8 | [**storm-warning**](plugins/storm-warning/skills/storm-warning/SKILL.md) | The weather forecast for your semester. Drop in every syllabus. It stacks the deadlines on one calendar, finds the week everything lands at once, and tells you what to start early. |
+| 9 | [**token-diet**](plugins/token-diet/skills/token-diet/SKILL.md) | A nutritionist for your Claude limit. Describe a normal day and it finds your three heaviest habits, with a lighter swap for each. |
 
 More coming. Follow [@thepapercrab](https://instagram.com/thepapercrab) for the next drop.
 
@@ -241,6 +242,31 @@ claude plugin install storm-warning --marketplace thepapercrab/crab-skills
 Four made-up syllabi with 19 dated items and two planted mistakes: an essay with two different due dates, and a weekday that didn't match its date. It found all 19, flagged both mistakes, named the right week (five deadlines in five days), and left the exam marked TBA without a date.
 
 The catch: professors move things. Run it again when they do. Hours are estimates, and it doesn't promise a grade.
+
+---
+
+## Token Diet
+
+Say *"I keep hitting my Claude limit"* and describe a normal day: one long chat or several, which files you attach, which model you use. You get:
+
+- **Your three heaviest habits,** in your own words, with why each one is heavy.
+- **A swap for each,** exact enough to do today.
+- **Keep it when:** the case where the heavy version is worth it.
+- **Already lean:** something you already do well.
+
+### Install
+
+```
+claude plugin install token-diet --marketplace thepapercrab/crab-skills
+```
+
+**Or by hand:** save [`SKILL.md`](plugins/token-diet/skills/token-diet/SKILL.md) as `~/.claude/skills/token-diet/SKILL.md`, then restart Claude Code. It also works pasted into a normal Claude chat.
+
+### How we tested it
+
+Scripted chats with made-up people. One had a single chat running since October, attached a 90-page brand guide for every caption, and used the strongest model to fix spelling: it named those three and swapped each one.
+
+The catch: it can't see your usage, only what you tell it. It gives no percentages, because it can't measure any. Check Settings > Usage for the real numbers.
 
 ---
 

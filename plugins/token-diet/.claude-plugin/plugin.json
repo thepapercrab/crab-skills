@@ -1,0 +1,8 @@
+{
+  "name": "token-diet",
+  "version": "1.0.0",
+  "description": "Tell it how you use Claude on a normal day. It finds the three heaviest habits and gives you a lighter swap for each.",
+  "author": { "name": "Paper Crab", "url": "https://github.com/thepapercrab" },
+  "homepage": "https://github.com/thepapercrab/crab-skills",
+  "license": "MIT"
+}
