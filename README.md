@@ -17,6 +17,7 @@
 | 5 | [**prof-clone**](plugins/prof-clone/skills/prof-clone/SKILL.md) | Clones your professor from what they gave you: how they grade and every comment they repeat, word for word. It checks itself blind against grades you already got, then marks your draft like them with the 3 fixes worth the most points. |
 | 6 | [**time-of-death**](plugins/time-of-death/skills/time-of-death/SKILL.md) | The autopsy for your New Year's resolution, before it dies. It grills you, guesses the week you'll quit and what kills it, then rewrites the plan so that week is the easiest one. |
 | 7 | [**last-call**](plugins/last-call/skills/last-call/SKILL.md) | Last call before your Claude limit drops or resets. Tell it everything you've been putting off. It picks the big jobs worth doing now and writes the prompts, or tells you nothing is worth rushing. |
+| 8 | [**storm-warning**](plugins/storm-warning/skills/storm-warning/SKILL.md) | The weather forecast for your semester. Drop in every syllabus. It stacks the deadlines on one calendar, finds the week everything lands at once, and tells you what to start early. |
 
 More coming. Follow [@thepapercrab](https://instagram.com/thepapercrab) for the next drop.
 
@@ -215,6 +216,31 @@ claude plugin install last-call --marketplace thepapercrab/crab-skills
 Scripted chats with made-up people: a photographer, a coder, a teacher, someone on the Free plan, someone asking after the deadline, someone with nothing big to do, and someone who wanted 3,000 files deleted overnight. The first version got the weekday of the deadline wrong and sold small jobs as big ones, so we fixed both. The final version turned the photographer's five to-dos into one job: sorting 900 phone notes. We ran that prompt in a fresh session on 900 made-up notes, and every note came back exactly once.
 
 It can't see how much of your limit is left, so it never says a job will fit. Check Settings > Usage.
+
+---
+
+## Storm Warning
+
+Every class looks fine alone. Give Storm Warning all your syllabi and ask *"when is it going to get bad?"* You get:
+
+- **The storm:** the week with the most grade percent landing, across all your classes.
+- **The calendar:** every dated item, its weight, and the syllabus line it came from.
+- **Start early:** a start date and a first step for the big items, placed in weeks that are actually light.
+- **Watch out for:** dates that clash, dates that are missing, and anything it worked out instead of read.
+
+### Install
+
+```
+claude plugin install storm-warning --marketplace thepapercrab/crab-skills
+```
+
+**Or by hand:** save [`SKILL.md`](plugins/storm-warning/skills/storm-warning/SKILL.md) as `~/.claude/skills/storm-warning/SKILL.md`, then restart Claude Code. It also works pasted into a normal Claude chat.
+
+### How we tested it
+
+Four made-up syllabi with 19 dated items and two planted mistakes: an essay with two different due dates, and a weekday that didn't match its date. It found all 19, flagged both mistakes, named the right week (five deadlines in five days), and left the exam marked TBA without a date.
+
+The catch: professors move things. Run it again when they do. Hours are estimates, and it doesn't promise a grade.
 
 ---
 

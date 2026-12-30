@@ -1,0 +1,8 @@
+{
+  "name": "storm-warning",
+  "version": "1.0.0",
+  "description": "Drop in every syllabus. It stacks the deadlines, finds the week everything lands at once, and tells you what to start early.",
+  "author": { "name": "Paper Crab", "url": "https://github.com/thepapercrab" },
+  "homepage": "https://github.com/thepapercrab/crab-skills",
+  "license": "MIT"
+}

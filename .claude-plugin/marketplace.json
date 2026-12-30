@@ -40,6 +40,11 @@
       "name": "last-call",
       "source": "./plugins/last-call",
       "description": "Last call before your Claude limit drops or resets. It asks what you've been putting off, picks the big jobs worth doing now, and lines them up in order with the prompts already written."
+    },
+    {
+      "name": "storm-warning",
+      "source": "./plugins/storm-warning",
+      "description": "Drop in every syllabus. It stacks the deadlines, finds the week everything lands at once, and tells you what to start early."
     }
   ]
 }
