@@ -50,6 +50,11 @@
       "name": "token-diet",
       "source": "./plugins/token-diet",
       "description": "Tell it how you use Claude on a normal day. It finds the three heaviest habits and gives you a lighter swap for each."
+    },
+    {
+      "name": "polygraph",
+      "source": "./plugins/polygraph",
+      "description": "Claude can't say done until it shows the proof. Everything gets a stamp: proven, not checked, or broken."
     }
   ]
 }

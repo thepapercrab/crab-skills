@@ -1,0 +1,8 @@
+{
+  "name": "polygraph",
+  "version": "1.0.0",
+  "description": "Claude can't say done until it shows the proof. Everything gets a stamp: proven, not checked, or broken.",
+  "author": { "name": "Paper Crab", "url": "https://github.com/thepapercrab" },
+  "homepage": "https://github.com/thepapercrab/crab-skills",
+  "license": "MIT"
+}

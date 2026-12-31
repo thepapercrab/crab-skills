@@ -19,6 +19,7 @@
 | 7 | [**last-call**](plugins/last-call/skills/last-call/SKILL.md) | Last call before your Claude limit drops or resets. Tell it everything you've been putting off. It picks the big jobs worth doing now and writes the prompts, or tells you nothing is worth rushing. |
 | 8 | [**storm-warning**](plugins/storm-warning/skills/storm-warning/SKILL.md) | The weather forecast for your semester. Drop in every syllabus. It stacks the deadlines on one calendar, finds the week everything lands at once, and tells you what to start early. |
 | 9 | [**token-diet**](plugins/token-diet/skills/token-diet/SKILL.md) | A nutritionist for your Claude limit. Describe a normal day and it finds your three heaviest habits, with a lighter swap for each. |
+| 10 | [**polygraph**](plugins/polygraph/skills/polygraph/SKILL.md) | A lie detector for "done". Every part of the job you asked for comes back stamped PROVEN, NOT CHECKED or BROKEN, with what it ran and what came back. |
 
 More coming. Follow [@thepapercrab](https://instagram.com/thepapercrab) for the next drop.
 
@@ -267,6 +268,34 @@ claude plugin install token-diet --marketplace thepapercrab/crab-skills
 Scripted chats with made-up people. One had a single chat running since October, attached a 90-page brand guide for every caption, and used the strongest model to fix spelling: it named those three and swapped each one.
 
 The catch: it can't see your usage, only what you tell it. It gives no percentages, because it can't measure any. Check Settings > Usage for the real numbers.
+
+---
+
+## Polygraph
+
+Claude says it's done. Did anybody check? Polygraph lists what you asked for, checks each part for real, and stamps it:
+
+- **PROVEN:** it ran a check after the last change and saw it work. It shows what it ran and what came back.
+- **NOT CHECKED:** it couldn't or didn't test it. It says why, and gives you the one step to check it yourself.
+- **BROKEN:** it checked, and it doesn't work.
+
+It says "done" only if every line is PROVEN.
+
+### Install
+
+```
+claude plugin install polygraph --marketplace thepapercrab/crab-skills
+```
+
+**Or by hand:** save [`SKILL.md`](plugins/polygraph/skills/polygraph/SKILL.md) as `~/.claude/skills/polygraph/SKILL.md`, then restart Claude Code.
+
+### How we tested it
+
+We gave Claude the same five-part web page job twice without the skill and twice with it. Without it, "looks good on phones" was on the done list both times, and the small print said it hadn't been seen on a phone. With it, both runs came back 2 proven, 2 not checked, 1 broken (the contact form went to a placeholder address).
+
+Plain Claude was honest in the small print, and on a small coding job it tested its own work and reported it properly. Polygraph doesn't make Claude honest. It makes the gaps hard to miss.
+
+The catch: it takes a little longer, because checking is work. And a stamp is only as good as the check behind it, so read the "what I ran" column.
 
 ---
 
