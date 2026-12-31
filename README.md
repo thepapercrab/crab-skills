@@ -21,6 +21,7 @@
 | 9 | [**token-diet**](plugins/token-diet/skills/token-diet/SKILL.md) | A nutritionist for your Claude limit. Describe a normal day and it finds your three heaviest habits, with a lighter swap for each. |
 | 10 | [**polygraph**](plugins/polygraph/skills/polygraph/SKILL.md) | A lie detector for "done". Every part of the job you asked for comes back stamped PROVEN, NOT CHECKED or BROKEN, with what it ran and what came back. |
 | 11 | [**repo-crab**](plugins/repo-crab/skills/repo-crab/SKILL.md) | The repo man for subscriptions you forgot. Drop in a blacked-out bank statement. It finds the charges that keep coming back, what each costs a year, and writes the cancellation message. |
+| 12 | [**fine-print**](plugins/fine-print/skills/fine-print/SKILL.md) | The tiny lawyer for the tiny print. Drop in a blacked-out contract. It finds the lines that can cost you, lock you in or change later, quotes each one, and writes the questions to ask before you sign. |
 
 More coming. Follow [@thepapercrab](https://instagram.com/thepapercrab) for the next drop.
 
@@ -322,6 +323,33 @@ claude plugin install repo-crab --marketplace thepapercrab/crab-skills
 Three runs on a made-up 13-month statement. Each found all 7 subscriptions, 1,193.40 a year, plus a price rise, a yearly plan and one that had already stopped. An early version called a charge it had seen once "stopped", so we fixed that.
 
 The catch: it can't cancel anything. You still have to hit send. A short statement can miss yearly charges, so use a full year if you can.
+
+---
+
+## Fine Print
+
+You're about to sign something you didn't read. Black out the names, addresses, ID and account numbers, drop the contract in and ask *"is this ok to sign?"* You get:
+
+- **The warnings:** lines that can cost you money, lock you in or change later, worst first.
+- **The exact sentence:** every warning quotes the contract word for word, with the clause number, so you can check it.
+- **Looks normal / not in here:** what was fine, and what's missing.
+- **The message:** the questions to send before you sign.
+
+### Install
+
+```
+claude plugin install fine-print --marketplace thepapercrab/crab-skills
+```
+
+**Or by hand:** save [`SKILL.md`](plugins/fine-print/skills/fine-print/SKILL.md) as `~/.claude/skills/fine-print/SKILL.md`, then restart Claude Code. It also works pasted into a normal Claude chat.
+
+### How we tested it
+
+Three made-up contracts, one run each. It found all five traps planted in a lease, plus a missing attachment, and all three in a gym contract. All 13 quotes matched word for word. A fair job offer came back as "nothing unusual". With no contract, it asked for one and said what to black out first.
+
+We only pasted text. PDFs, photos and real contracts are untested.
+
+The catch: it's not a real lawyer, and rules differ by country. If it's big, pay one to read it.
 
 ---
 

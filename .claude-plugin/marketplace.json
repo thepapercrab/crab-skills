@@ -60,6 +60,11 @@
       "name": "repo-crab",
       "source": "./plugins/repo-crab",
       "description": "Drop in a bank statement with your name blacked out. It finds every charge that keeps coming back, what it costs a year, and writes the cancellation."
+    },
+    {
+      "name": "fine-print",
+      "source": "./plugins/fine-print",
+      "description": "Drop in a contract with the names blacked out. It finds the lines that can cost you, lock you in or change later, quotes each one, and writes the questions to ask before you sign."
     }
   ]
 }

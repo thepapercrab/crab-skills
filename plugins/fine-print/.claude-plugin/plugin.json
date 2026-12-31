@@ -1,0 +1,8 @@
+{
+  "name": "fine-print",
+  "version": "1.0.0",
+  "description": "Drop in a contract with the names blacked out. It finds the lines that can cost you, lock you in or change later, quotes each one, and writes the questions to ask before you sign.",
+  "author": { "name": "Paper Crab", "url": "https://github.com/thepapercrab" },
+  "homepage": "https://github.com/thepapercrab/crab-skills",
+  "license": "MIT"
+}
