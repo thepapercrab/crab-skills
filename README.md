@@ -20,6 +20,7 @@
 | 8 | [**storm-warning**](plugins/storm-warning/skills/storm-warning/SKILL.md) | The weather forecast for your semester. Drop in every syllabus. It stacks the deadlines on one calendar, finds the week everything lands at once, and tells you what to start early. |
 | 9 | [**token-diet**](plugins/token-diet/skills/token-diet/SKILL.md) | A nutritionist for your Claude limit. Describe a normal day and it finds your three heaviest habits, with a lighter swap for each. |
 | 10 | [**polygraph**](plugins/polygraph/skills/polygraph/SKILL.md) | A lie detector for "done". Every part of the job you asked for comes back stamped PROVEN, NOT CHECKED or BROKEN, with what it ran and what came back. |
+| 11 | [**repo-crab**](plugins/repo-crab/skills/repo-crab/SKILL.md) | The repo man for subscriptions you forgot. Drop in a blacked-out bank statement. It finds the charges that keep coming back, what each costs a year, and writes the cancellation message. |
 
 More coming. Follow [@thepapercrab](https://instagram.com/thepapercrab) for the next drop.
 
@@ -296,6 +297,31 @@ We gave Claude the same five-part web page job twice without the skill and twice
 Plain Claude was honest in the small print, and on a small coding job it tested its own work and reported it properly. Polygraph doesn't make Claude honest. It makes the gaps hard to miss.
 
 The catch: it takes a little longer, because checking is work. And a stamp is only as good as the check behind it, so read the "what I ran" column.
+
+---
+
+## Repo Crab
+
+Something takes money every month and you forgot it exists. Black out your name, address, account and card numbers, drop in your statement and ask *"what am I subscribed to?"* You get:
+
+- **The list:** every charge that repeats, biggest yearly cost first, with price rises marked.
+- **Kept apart:** bills, charges seen only once, and ones that already stopped.
+- **One question:** would you buy each one again today?
+- **The tow:** for every no, a cancellation message, where to look, and what to check first.
+
+### Install
+
+```
+claude plugin install repo-crab --marketplace thepapercrab/crab-skills
+```
+
+**Or by hand:** save [`SKILL.md`](plugins/repo-crab/skills/repo-crab/SKILL.md) as `~/.claude/skills/repo-crab/SKILL.md`, then restart Claude Code. It also works pasted into a normal Claude chat.
+
+### How we tested it
+
+Three runs on a made-up 13-month statement. Each found all 7 subscriptions, 1,193.40 a year, plus a price rise, a yearly plan and one that had already stopped. An early version called a charge it had seen once "stopped", so we fixed that.
+
+The catch: it can't cancel anything. You still have to hit send. A short statement can miss yearly charges, so use a full year if you can.
 
 ---
 

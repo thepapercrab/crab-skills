@@ -1,0 +1,8 @@
+{
+  "name": "repo-crab",
+  "version": "1.0.0",
+  "description": "Drop in a bank statement with your name blacked out. It finds every charge that keeps coming back, what it costs a year, and writes the cancellation.",
+  "author": { "name": "Paper Crab", "url": "https://github.com/thepapercrab" },
+  "homepage": "https://github.com/thepapercrab/crab-skills",
+  "license": "MIT"
+}
