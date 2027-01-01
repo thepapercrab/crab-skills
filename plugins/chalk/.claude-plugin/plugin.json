@@ -1,0 +1,8 @@
+{
+  "name": "chalk",
+  "version": "1.0.0",
+  "description": "You explain a topic, Claude plays a very confused student. It stops where you skip a step, then shows you the exact spots to study.",
+  "author": { "name": "Paper Crab", "url": "https://github.com/thepapercrab" },
+  "homepage": "https://github.com/thepapercrab/crab-skills",
+  "license": "MIT"
+}

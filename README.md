@@ -22,6 +22,8 @@
 | 10 | [**polygraph**](plugins/polygraph/skills/polygraph/SKILL.md) | A lie detector for "done". Every part of the job you asked for comes back stamped PROVEN, NOT CHECKED or BROKEN, with what it ran and what came back. |
 | 11 | [**repo-crab**](plugins/repo-crab/skills/repo-crab/SKILL.md) | The repo man for subscriptions you forgot. Drop in a blacked-out bank statement. It finds the charges that keep coming back, what each costs a year, and writes the cancellation message. |
 | 12 | [**fine-print**](plugins/fine-print/skills/fine-print/SKILL.md) | The tiny lawyer for the tiny print. Drop in a blacked-out contract. It finds the lines that can cost you, lock you in or change later, quotes each one, and writes the questions to ask before you sign. |
+| 13 | [**shift-notes**](plugins/shift-notes/skills/shift-notes/SKILL.md) | The handover before you leave Claude working alone. It asks what Claude would have had to guess, then writes one page for the night shift. |
+| 14 | [**chalk**](plugins/chalk/skills/chalk/SKILL.md) | The most confused student you'll ever meet. You explain a topic, it gets lost where a step is missing, and it shows you the exact spots to study. |
 
 More coming. Follow [@thepapercrab](https://instagram.com/thepapercrab) for the next drop.
 
@@ -350,6 +352,55 @@ Three made-up contracts, one run each. It found all five traps planted in a leas
 We only pasted text. PDFs, photos and real contracts are untested.
 
 The catch: it's not a real lawyer, and rules differ by country. If it's big, pay one to read it.
+
+---
+
+## Shift Notes
+
+An agent working alone can't ask, so it guesses. Before you go to bed, tell Claude the job and say *"I'm leaving you to it overnight."* You get:
+
+- **The questions, now:** up to ten, each with a suggested answer, so you can reply "3 no, rest yes".
+- **One page:** the job, what finished means, what's decided, what not to touch, and how to check it.
+- **A morning report:** the page tells Claude to list every guess it still made.
+
+### Install
+
+```
+claude plugin install shift-notes --marketplace thepapercrab/crab-skills
+```
+
+**Or by hand:** save [`SKILL.md`](plugins/shift-notes/skills/shift-notes/SKILL.md) as `~/.claude/skills/shift-notes/SKILL.md`, then restart Claude Code. You can also paste it into a normal Claude chat, but we haven't tested that yet.
+
+### How we tested it
+
+The same tip calculator, built twice with the note and twice without. It didn't make fewer guesses: 19 and 17 listed without it, 18 and 18 with it. The big ones changed. Without the note, both used dollars and a 15% tip. With it, both used rupiah and the agreed 10%.
+
+The catch: it's a note, not a lock. If Claude shouldn't delete, send or spend something, take away that access.
+
+---
+
+## Chalk
+
+You understood it in class. Now explain it. Say *"let me explain this to you"* and start teaching. You get:
+
+- **A confused student:** it only knows what you've told it, and it asks one question at a time.
+- **No hiding behind big words:** use one without explaining it, and it asks what it means.
+- **The board:** where your explanation broke, in your own words, and what was missing.
+- **Study tonight:** only the spots still open.
+
+### Install
+
+```
+claude plugin install chalk --marketplace thepapercrab/crab-skills
+```
+
+**Or by hand:** save [`SKILL.md`](plugins/chalk/skills/chalk/SKILL.md) as `~/.claude/skills/chalk/SKILL.md`, then restart Claude Code. You can also paste it into a normal Claude chat, but we haven't tested that yet.
+
+### How we tested it
+
+Made-up lessons with gaps left in on purpose. An early version let big words slide, so we fixed that. After the fix it asked what osmosis, transpiration and chlorophyll meant, 3 out of 3. The gaps in the physics, inflation and photosynthesis lessons all landed on the final list.
+
+The catch: it can be wrong too, so check it against your notes. We haven't tested whether it improves grades.
 
 ---
 

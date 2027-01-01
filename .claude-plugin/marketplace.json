@@ -65,6 +65,16 @@
       "name": "fine-print",
       "source": "./plugins/fine-print",
       "description": "Drop in a contract with the names blacked out. It finds the lines that can cost you, lock you in or change later, quotes each one, and writes the questions to ask before you sign."
+    },
+    {
+      "name": "shift-notes",
+      "source": "./plugins/shift-notes",
+      "description": "Before you leave Claude working alone, it asks about everything it would have had to guess, then writes a one-page handover."
+    },
+    {
+      "name": "chalk",
+      "source": "./plugins/chalk",
+      "description": "You explain a topic, Claude plays a very confused student. It stops where you skip a step, then shows you the exact spots to study."
     }
   ]
 }

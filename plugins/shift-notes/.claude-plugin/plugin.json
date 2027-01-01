@@ -1,0 +1,8 @@
+{
+  "name": "shift-notes",
+  "version": "1.0.0",
+  "description": "Before you leave Claude working alone, it asks about everything it would have had to guess, then writes a one-page handover.",
+  "author": { "name": "Paper Crab", "url": "https://github.com/thepapercrab" },
+  "homepage": "https://github.com/thepapercrab/crab-skills",
+  "license": "MIT"
+}
